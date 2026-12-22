@@ -349,8 +349,8 @@
       pane: 'overlayPane',
       stroke: false,
       fill: true,
-      fillColor: '#070d19',
-      fillOpacity: 1,
+      fillColor: '#0f172a',
+      fillOpacity: 0.58,
       fillRule: 'evenodd',
       interactive: false,
       className: 'travel-map-mask'
