@@ -188,8 +188,8 @@
     {%- unless page.layout == 'home' -%}
     {%- capture title -%}
     {%- if page.collection == 'tabs' -%}
-    {%- assign tab_key = page.title | downcase -%}
-    {{- site.data.locales[include.lang].tabs[tab_key] -}}
+    {%- assign tab_key = page.url | split: '/' | last | downcase -%}
+    {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
     {%- else -%}
     {{- page.title -}}
     {%- endif -%}
@@ -225,6 +225,12 @@
   {% if dir and dir contains 'rtl' %}
     <link rel="stylesheet" href="/assets/fonts/Vazirmatn-font-face.css">
     <link rel="stylesheet" href="/assets/css/custom.css">
+  {% endif %}
+
+  {% if page.layout == 'map' %}
+    <link rel="stylesheet" href="{{ '/assets/leaflet/leaflet.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/leaflet/markercluster/MarkerCluster.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/travel-map.css' | relative_url }}">
   {% endif %}
 
   <!-- Web Font -->

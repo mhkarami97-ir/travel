@@ -1,0 +1,64 @@
+---
+layout: default
+---
+
+<article class="px-1 travel-map-page">
+  <h1 class="dynamic-title">{{ page.title }}</h1>
+
+  <div class="content">
+    <div class="travel-map-shell" id="travel-map-app">
+      <div class="travel-map-toolbar">
+        <div class="travel-map-search-row">
+          <label class="travel-map-search" for="travel-map-search-input">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input
+              type="search"
+              id="travel-map-search-input"
+              placeholder="جستجو در عنوان، توضیحات و برچسب‌ها…"
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </label>
+          <button type="button" id="travel-map-reset" class="travel-map-reset" hidden>
+            پاک کردن فیلترها
+          </button>
+        </div>
+
+        <div class="travel-map-filters">
+          <span class="travel-map-filters-label">فیلتر برچسب:</span>
+          <div id="travel-map-tags" class="travel-map-tags" role="group" aria-label="فیلتر بر اساس برچسب"></div>
+          <button type="button" id="travel-map-tags-toggle" class="travel-map-tags-toggle" aria-expanded="false" hidden>
+            همه برچسب‌ها
+          </button>
+        </div>
+
+        <p id="travel-map-status" class="travel-map-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="travel-map-layout">
+        <div
+          id="travel-map"
+          class="travel-map-canvas"
+          role="application"
+          aria-label="نقشه سفرنامه‌های ایران"
+          data-geojson-url="{{ '/assets/data/iran.geojson' | relative_url }}"
+        ></div>
+
+        <aside class="travel-map-results-panel" aria-label="فهرست سفرنامه‌ها">
+          <h2 class="travel-map-results-title">سفرنامه‌ها</h2>
+          <ul id="travel-map-results" class="travel-map-results"></ul>
+          <p id="travel-map-empty" class="travel-map-empty" hidden>سفرنامه‌ای با این فیلترها پیدا نشد.</p>
+        </aside>
+      </div>
+
+      <noscript>
+        <p class="travel-map-noscript">برای نمایش نقشه باید جاوااسکریپت مرورگر فعال باشد.</p>
+      </noscript>
+    </div>
+  </div>
+</article>
+
+<script type="application/json" id="travel-map-data">{{ site.data.travel_map_points | jsonify | replace: '</', '<\/' }}</script>
+<script src="{{ '/assets/leaflet/leaflet.js' | relative_url }}"></script>
+<script src="{{ '/assets/leaflet/markercluster/leaflet.markercluster.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/travel-map.js' | relative_url }}"></script>

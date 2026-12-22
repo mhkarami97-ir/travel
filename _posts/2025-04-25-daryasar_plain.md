@@ -5,6 +5,8 @@ tags: [دشت, رودخانه, جنگل, مازندران]
 image: /assets/img/126-daryasar_plain/29.jpg
 description: "دشت دریاسر"
 rating: 4
+lat: 36.58302
+lng: 50.719608
 ---
 
 ## توضیحات

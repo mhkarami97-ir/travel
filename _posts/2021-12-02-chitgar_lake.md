@@ -5,6 +5,8 @@ tags: [شهر_گردی, تهران, دریاچه]
 image: /assets/img/23-chitgar_lake/01.jpg
 description: "دریاچه چیتگر"
 rating: 4
+lat: 35.7451443
+lng: 51.2140589
 ---
 
 ## توضیحات منطقه

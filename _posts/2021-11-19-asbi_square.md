@@ -5,6 +5,8 @@ tags: [شهر_گردی, البرز]
 image: /assets/img/19-asbi_square/01.jpg
 description: "میدان اسبی"
 rating: 3
+lat: 35.8345346
+lng: 51.019681
 ---
 
 ## توضیحات منطقه
