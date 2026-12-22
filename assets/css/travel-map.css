@@ -10,7 +10,7 @@
   --tm-accent-text: #0f766e;
   --tm-accent-soft: rgba(13, 148, 136, 0.12);
   --tm-dark: #070d19;
-  --tm-map-height: clamp(430px, 68vh, 660px);
+  --tm-map-height: clamp(460px, 72vh, 720px);
   direction: rtl;
   color: var(--tm-text);
 }
